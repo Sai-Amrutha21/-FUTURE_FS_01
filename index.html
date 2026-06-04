@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valisetti Sai Amrutha — Full-Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: rgba(255,255,255,0.07);
+    --accent: #6EE7B7;
+    --accent2: #818CF8;
+    --text: #f0f0f5;
+    --muted: #888896;
+    --error: #f87171;
+    --success: #6EE7B7;
+    --font: 'Syne', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.05em; color: var(--accent); font-family: var(--mono); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--muted); margin: 5px 0; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .hero-eyebrow { font-family: var(--mono); font-size: 0.85rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; }
+  .hero-eyebrow::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--accent); }
+  h1 { font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  h1 span { color: var(--accent2); }
+  .hero-desc { color: var(--muted); font-size: 1.1rem; max-width: 480px; line-height: 1.8; margin-bottom: 2.5rem; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { padding: 0.85rem 2rem; border-radius: 4px; font-family: var(--font); font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none; letter-spacing: 0.04em; transition: all 0.2s; display: inline-block; border: none; }
+  .btn-primary { background: var(--accent); color: #0a0a0f; }
+  .btn-primary:hover { background: #9decce; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+
+  /* ── HERO CODE CARD ── */
+  .hero-visual { display: flex; justify-content: center; align-items: center; }
+  .code-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; width: 100%; max-width: 420px; font-family: var(--mono); font-size: 0.8rem; line-height: 1.9; }
+  .code-bar { display: flex; gap: 6px; margin-bottom: 1.2rem; align-items: center; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; } .dot-y { background: #ffbd2e; } .dot-g { background: #28c840; }
+  .code-filename { color: var(--muted); font-size: 0.75rem; margin-left: auto; }
+  .kw { color: var(--accent2); } .str { color: var(--accent); } .fn { color: #f9a8d4; } .cm { color: #4b5563; font-style: italic; } .num { color: #fdba74; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 7rem 4rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.8rem; }
+  .section-title { font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .section-sub { color: var(--muted); max-width: 500px; line-height: 1.8; margin-bottom: 3.5rem; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--surface); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; transition: border-color 0.2s, transform 0.2s; }
+  .skill-card:hover { border-color: rgba(110,231,183,0.3); transform: translateY(-3px); }
+  .skill-category { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-family: var(--mono); margin-bottom: 1rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 4px; padding: 0.3rem 0.7rem; font-size: 0.8rem; color: var(--muted); font-family: var(--mono); transition: all 0.2s; }
+  .tag:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; position: relative; overflow: hidden; transition: border-color 0.2s, transform 0.2s; display: flex; flex-direction: column; }
+  .project-card:hover { border-color: rgba(129,140,248,0.4); transform: translateY(-4px); }
+  .project-num { font-family: var(--mono); font-size: 0.75rem; color: var(--border); margin-bottom: 1rem; letter-spacing: 0.1em; }
+  .project-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.7rem; letter-spacing: -0.01em; }
+  .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem; flex: 1; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+  .stack-badge { background: rgba(129,140,248,0.08); border: 1px solid rgba(129,140,248,0.2); border-radius: 3px; padding: 0.2rem 0.6rem; font-size: 0.75rem; color: var(--accent2); font-family: var(--mono); }
+  .project-links { display: flex; gap: 1rem; }
+  .project-link { font-size: 0.82rem; color: var(--muted); text-decoration: none; font-family: var(--mono); letter-spacing: 0.05em; transition: color 0.2s; display: flex; align-items: center; gap: 0.4rem; }
+  .project-link:hover { color: var(--accent); }
+  .project-link svg { width: 13px; height: 13px; }
+  /* Loading skeleton */
+  .skeleton { background: linear-gradient(90deg, var(--card) 25%, rgba(255,255,255,0.04) 50%, var(--card) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 4px; }
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+  .skel-h { height: 1rem; margin-bottom: 0.6rem; }
+  .skel-p { height: 0.7rem; margin-bottom: 0.4rem; }
+
+  /* ── BLOG ── */
+  #blog { background: var(--surface); }
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .blog-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; transition: border-color 0.2s, transform 0.2s; display: flex; flex-direction: column; cursor: pointer; }
+  .blog-card:hover { border-color: rgba(110,231,183,0.3); transform: translateY(-3px); }
+  .blog-date { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-bottom: 0.8rem; }
+  .blog-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; line-height: 1.4; }
+  .blog-excerpt { color: var(--muted); font-size: 0.875rem; line-height: 1.7; flex: 1; margin-bottom: 1.2rem; }
+  .blog-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .blog-tag { background: rgba(110,231,183,0.07); border: 1px solid rgba(110,231,183,0.15); border-radius: 3px; padding: 0.2rem 0.6rem; font-size: 0.72rem; color: var(--accent); font-family: var(--mono); }
+  .blog-empty { color: var(--muted); font-family: var(--mono); font-size: 0.9rem; padding: 2rem 0; }
+
+  /* ── BLOG MODAL ── */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 2rem; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; max-width: 700px; width: 100%; max-height: 80vh; overflow-y: auto; padding: 2.5rem; position: relative; }
+  .modal-close { position: absolute; top: 1.2rem; right: 1.2rem; background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 6px; color: var(--muted); cursor: pointer; padding: 0.3rem 0.7rem; font-size: 0.8rem; font-family: var(--mono); transition: all 0.2s; }
+  .modal-close:hover { color: var(--text); background: rgba(255,255,255,0.1); }
+  .modal-date { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); margin-bottom: 0.8rem; }
+  .modal-title { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .modal-content { color: var(--muted); font-size: 0.95rem; line-height: 1.9; white-space: pre-wrap; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: start; }
+  .about-avatar { width: 100%; aspect-ratio: 1; border-radius: 12px; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .about-avatar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(110,231,183,0.1), rgba(129,140,248,0.1)); }
+  .about-initials { font-size: 4rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; position: relative; z-index: 1; }
+  .about-text { color: var(--muted); font-size: 1rem; line-height: 1.9; margin-bottom: 2rem; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat-item { border-left: 2px solid var(--accent); padding-left: 1.2rem; }
+  .stat-num { font-size: 2rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; font-family: var(--mono); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--surface); text-align: center; }
+  .contact-inner { max-width: 640px; margin: 0 auto; }
+  .contact-email { font-family: var(--mono); font-size: 1.2rem; color: var(--accent); display: inline-block; margin: 2rem 0; letter-spacing: 0.05em; text-decoration: none; transition: opacity 0.2s; }
+  .contact-email:hover { opacity: 0.7; }
+  .social-links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap; }
+  .social-link { color: var(--muted); text-decoration: none; font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 4px; }
+  .social-link:hover { color: var(--text); border-color: rgba(255,255,255,0.2); }
+
+  /* ── CONTACT FORM ── */
+  .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 2.5rem; margin-top: 3rem; text-align: left; }
+  .contact-form h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.5rem; letter-spacing: -0.01em; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-family: var(--mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .form-group input,
+  .form-group textarea {
+    width: 100%; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.75rem 1rem; color: var(--text);
+    font-family: var(--font); font-size: 0.9rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: rgba(110,231,183,0.4); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-status { margin-top: 1rem; font-family: var(--mono); font-size: 0.82rem; padding: 0.7rem 1rem; border-radius: 6px; display: none; }
+  .form-status.success { display: block; background: rgba(110,231,183,0.1); border: 1px solid rgba(110,231,183,0.25); color: var(--success); }
+  .form-status.error { display: block; background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.25); color: var(--error); }
+  .btn-submit { width: 100%; margin-top: 0.5rem; position: relative; }
+  .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none !important; }
+
+  /* ── FOOTER ── */
+  footer { padding: 2rem 4rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+
+  /* ── DECO ── */
+  .bg-dot { position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; }
+  .bg-dot-1 { width: 500px; height: 500px; background: rgba(110,231,183,0.04); top: 10%; left: -10%; }
+  .bg-dot-2 { width: 400px; height: 400px; background: rgba(129,140,248,0.05); bottom: 10%; right: -5%; }
+  #hero .hero-grid { position: relative; z-index: 1; }
+
+  /* ── FADE IN ── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; position: fixed; top: 60px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); flex-direction: column; gap: 0; padding: 1rem 0; }
+    .nav-links.open { display: flex; }
+    .nav-links li { padding: 0; }
+    .nav-links a { display: block; padding: 0.8rem 1.5rem; font-size: 0.95rem; }
+    .nav-toggle { display: block; }
+    section { padding: 5rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 4rem; }
+    .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-visual { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">{'<VSA />'}</div>
+  <ul class="nav-links" id="nav-menu">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="bg-dot bg-dot-1"></div>
+  <div class="bg-dot bg-dot-2"></div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Full-Stack Developer</div>
+      <h1>Building things<br/>for the <span>web</span></h1>
+      <p class="hero-desc">I design and build complete web applications — from pixel-perfect interfaces to robust APIs and databases. Currently on my internship journey.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-card">
+        <div class="code-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span class="code-filename">portfolio.js</span>
+        </div>
+        <div>
+          <span class="cm">// Full-Stack Developer</span><br/>
+          <span class="kw">const</span> <span class="fn">developer</span> = {<br/>
+          &nbsp;&nbsp;name: <span class="str">"VALISETTI SAI AMRUTHA"</span>,<br/>
+          &nbsp;&nbsp;role: <span class="str">"Full-Stack Intern"</span>,<br/>
+          &nbsp;&nbsp;frontend: [<span class="str">"React"</span>, <span class="str">"HTML/CSS"</span>],<br/>
+          &nbsp;&nbsp;backend: [<span class="str">"Node.js"</span>, <span class="str">"Express"</span>],<br/>
+          &nbsp;&nbsp;database: [<span class="str">"MongoDB"</span>],<br/>
+          &nbsp;&nbsp;available: <span class="kw">true</span><br/>
+          };<br/><br/>
+          <span class="fn">developer</span>.<span class="fn">build</span>(<span class="str">"awesome things"</span>);
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label fade-in">What I work with</div>
+    <h2 class="section-title fade-in">Skills & Tech Stack</h2>
+    <p class="section-sub fade-in">The tools and technologies I use to build end-to-end web applications.</p>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-category">Frontend</div>
+        <div class="skill-tags">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+          <span class="tag">React.js</span><span class="tag">Responsive Design</span><span class="tag">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-category">Backend</div>
+        <div class="skill-tags">
+          <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span>
+          <span class="tag">JWT Auth</span><span class="tag">Middleware</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-category">Database</div>
+        <div class="skill-tags">
+          <span class="tag">MongoDB</span><span class="tag">Mongoose ODM</span><span class="tag">MySQL</span>
+          <span class="tag">PostgreSQL</span><span class="tag">CRUD Ops</span>
+        </div>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-category">DevOps & Tools</div>
+        <div class="skill-tags">
+          <span class="tag">Git & GitHub</span><span class="tag">Vercel</span><span class="tag">Netlify</span>
+          <span class="tag">Heroku</span><span class="tag">VS Code</span><span class="tag">Postman</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label fade-in">What I've built</div>
+    <h2 class="section-title fade-in">Projects</h2>
+    <p class="section-sub fade-in">Real-world full-stack applications — frontend, backend and database all connected.</p>
+    <div class="projects-grid" id="projects-grid">
+      <!-- JS-rendered from API, falls back to static cards -->
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-inner">
+    <div class="section-label fade-in">Thoughts & learnings</div>
+    <h2 class="section-title fade-in">Blog</h2>
+    <p class="section-sub fade-in">Articles about things I learn, build, and explore while growing as a developer.</p>
+    <div class="blog-grid" id="blog-grid">
+      <!-- JS-rendered from API -->
+    </div>
+  </div>
+</section>
+
+<!-- BLOG MODAL -->
+<div class="modal-overlay" id="blog-modal">
+  <div class="modal">
+    <button class="modal-close" id="modal-close">✕ Close</button>
+    <div class="modal-date" id="modal-date"></div>
+    <h2 class="modal-title" id="modal-title"></h2>
+    <div class="blog-tags" id="modal-tags" style="margin-bottom:1.5rem;"></div>
+    <div class="modal-content" id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="about-avatar">
+          <div class="about-initials">SA</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label fade-in">Who I am</div>
+        <h2 class="section-title fade-in">About Me</h2>
+        <p class="about-text fade-in">
+          Hey! I'm a passionate full-stack developer currently on my internship. I love turning ideas into real web products — from designing clean UIs to building solid APIs and setting up databases.
+        </p>
+        <p class="about-text fade-in">
+          I'm always learning and excited about solving real problems with code. When I'm not building things, I'm exploring new tech, contributing to open source, or dreaming up my next project.
+        </p>
+        <div class="about-stats fade-in">
+          <div class="stat-item"><div class="stat-num">5+</div><div class="stat-label">Projects Built</div></div>
+          <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Tech Stacks</div></div>
+          <div class="stat-item"><div class="stat-num">1</div><div class="stat-label">Internship</div></div>
+          <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Curiosity</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <div class="section-label fade-in" style="text-align:center;justify-content:center;display:flex;">Let's connect</div>
+      <h2 class="section-title fade-in">Get In Touch</h2>
+      <p class="section-sub fade-in" style="margin:0 auto 1.5rem;">Have a project idea, opportunity, or just want to say hi? Drop me a message below or reach out directly.</p>
+      <a href="mailto:valisettiamrutha@gmail.com" class="contact-email fade-in">valisettiamrutha@gmail.com</a>
+      <div class="social-links fade-in">
+        <a href="https://www.linkedin.com/in/valisetti-sai-amrutha" target="_blank" class="social-link">LinkedIn</a>
+        <a href="#" class="social-link">GitHub</a>
+        <a href="#" class="social-link">Resume</a>
+      </div>
+
+      <!-- CONTACT FORM -->
+      <div class="contact-form fade-in">
+        <h3>Send a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" placeholder="Your name" required/>
+          </div>
+          <div class="form-group">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" placeholder="you@example.com" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="cf-subject">Subject</label>
+          <input type="text" id="cf-subject" placeholder="What's this about?"/>
+        </div>
+        <div class="form-group">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" placeholder="Tell me about your project or just say hello..." required></textarea>
+        </div>
+        <div class="form-status" id="form-status"></div>
+        <button class="btn btn-primary btn-submit" id="form-submit">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Built with HTML · CSS · JS · Node.js · Express · MongoDB</span>
+  <span>© 2026 VALISETTI SAI AMRUTHA</span>
+</footer>
+
+<script>
+  // ── CONFIG ──────────────────────────────────────────────────────────────────
+  const API = 'http://localhost:5000/api'; // change to your deployed URL in production
+
+  // ── NAV TOGGLE ──────────────────────────────────────────────────────────────
+  const navToggle = document.getElementById('nav-toggle');
+  const navMenu = document.getElementById('nav-menu');
+  navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => navMenu.classList.remove('open'));
+  });
+
+  // ── FADE IN OBSERVER ────────────────────────────────────────────────────────
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+    });
+  }, { threshold: 0.1 });
+  const observeAll = () => document.querySelectorAll('.fade-in:not(.visible)').forEach(el => observer.observe(el));
+  observeAll();
+
+  // ── ACTIVE NAV HIGHLIGHT ────────────────────────────────────────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) current = s.getAttribute('id'); });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--text)' : ''; });
+  });
+
+  // ── SVG ICONS ────────────────────────────────────────────────────────────────
+  const githubIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>`;
+  const liveIcon  = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+
+  // ── LOAD PROJECTS FROM API ──────────────────────────────────────────────────
+  const FALLBACK_PROJECTS = [
+    { title: 'Personal Portfolio Website', description: 'This very website — full-stack portfolio built with HTML/CSS/JS frontend, Node.js/Express backend, and MongoDB to store and serve project data dynamically.', stack: ['HTML/CSS/JS','Node.js','Express','MongoDB','Vercel'], githubUrl: '#', liveUrl: '#' },
+    { title: 'Task Manager App', description: 'A full-stack to-do app with user authentication, CRUD operations, and real-time updates. Users can create, assign, and track tasks with priority levels.', stack: ['React','Express.js','MongoDB','JWT'], githubUrl: '#', liveUrl: '#' },
+    { title: 'E-Commerce Store', description: 'Product listing, cart management, and checkout flow with a Node.js backend handling orders stored in MongoDB. Fully responsive UI with search & filters.', stack: ['HTML/CSS/JS','Node.js','MongoDB','Heroku'], githubUrl: '#', liveUrl: '#' },
+  ];
+
+  function renderProjectCard(p, idx) {
+    const num = String(idx + 1).padStart(2, '0');
+    const badges = (p.stack || []).map(s => `<span class="stack-badge">${s}</span>`).join('');
+    return `
+      <div class="project-card fade-in">
+        <div class="project-num">${num}</div>
+        <h3 class="project-title">${p.title}</h3>
+        <p class="project-desc">${p.description}</p>
+        <div class="project-stack">${badges}</div>
+        <div class="project-links">
+          ${p.githubUrl ? `<a href="${p.githubUrl}" target="_blank" class="project-link">${githubIcon} GitHub</a>` : ''}
+          ${p.liveUrl   ? `<a href="${p.liveUrl}"   target="_blank" class="project-link">${liveIcon} Live Demo</a>` : ''}
+        </div>
+      </div>`;
+  }
+
+  function renderSkeletons(grid, count) {
+    grid.innerHTML = Array.from({length: count}, () => `
+      <div class="project-card">
+        <div class="skeleton skel-h" style="width:30%;margin-bottom:1rem;"></div>
+        <div class="skeleton skel-h" style="width:70%;margin-bottom:1.5rem;"></div>
+        <div class="skeleton skel-p"></div>
+        <div class="skeleton skel-p" style="width:80%;"></div>
+        <div class="skeleton skel-p" style="width:60%;"></div>
+      </div>`).join('');
+  }
+
+  async function loadProjects() {
+    const grid = document.getElementById('projects-grid');
+    renderSkeletons(grid, 3);
+    try {
+      const res = await fetch(`${API}/projects`, { signal: AbortSignal.timeout(5000) });
+      const { data } = await res.json();
+      const list = data && data.length ? data : FALLBACK_PROJECTS;
+      grid.innerHTML = list.map(renderProjectCard).join('');
+    } catch {
+      grid.innerHTML = FALLBACK_PROJECTS.map(renderProjectCard).join('');
+    }
+    observeAll();
+  }
+
+  // ── LOAD BLOG POSTS FROM API ────────────────────────────────────────────────
+  const FALLBACK_POSTS = [
+    { title: 'What I learned building my first REST API', excerpt: 'Building a REST API from scratch taught me about routing, middleware, error handling, and the importance of consistent response structures.', tags: ['Node.js', 'Express', 'REST'], content: 'When I built my first REST API with Node.js and Express, I quickly realised how much there is to consider beyond just writing route handlers...\n\nFirst lesson: always send consistent JSON responses. Having a { success, data, message } wrapper makes your frontend much easier to write.\n\nSecond: middleware is your best friend. Validation, auth, and logging all belong in middleware — not in your route handlers.\n\nThird: error handling needs to be explicit. Express catches synchronous errors but async errors need try/catch or a wrapper utility.', createdAt: new Date('2026-04-12') },
+    { title: 'React vs Vanilla JS — when to use which', excerpt: 'Not every project needs React. Here\'s how I think about choosing between React and plain JavaScript for new projects.', tags: ['React', 'JavaScript', 'Frontend'], content: 'I used to reach for React automatically for every project. But after building a few smaller tools, I started asking: do I actually need React here?\n\nVanilla JS is great when: the UI is mostly static with small dynamic bits, you want zero build steps, or you\'re building a single page with light interactivity.\n\nReact shines when: you have complex state, many reusable components, or a team working on the same codebase.\n\nFor this portfolio I chose plain HTML/CSS/JS — it loads fast, has no build step, and the dynamic parts (projects, blog, contact form) are handled with a few fetch calls.', createdAt: new Date('2026-05-01') },
+    { title: 'My internship — first 30 days', excerpt: 'An honest reflection on what the first month of a full-stack internship actually looks like — the good, the hard, and the unexpected.', tags: ['Career', 'Internship'], content: 'One month in. Here\'s what surprised me the most:\n\nCode reviews are humbling. My first PR got 12 comments. But every comment made me a better developer.\n\nCommunication matters as much as code. Asking the right question at the right time saves hours of going in the wrong direction.\n\nYou won\'t understand everything immediately — and that\'s okay. The goal is to be curious, not to pretend you know it all.\n\nI\'m grateful for every challenge so far. More updates coming!', createdAt: new Date('2026-05-20') },
+  ];
+
+  const modal        = document.getElementById('blog-modal');
+  const modalClose   = document.getElementById('modal-close');
+  const modalTitle   = document.getElementById('modal-title');
+  const modalDate    = document.getElementById('modal-date');
+  const modalTags    = document.getElementById('modal-tags');
+  const modalContent = document.getElementById('modal-content');
+
+  function openPost(post) {
+    modalTitle.textContent   = post.title;
+    modalDate.textContent    = new Date(post.createdAt).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+    modalTags.innerHTML      = (post.tags || []).map(t => `<span class="blog-tag">${t}</span>`).join('');
+    modalContent.textContent = post.content || post.excerpt;
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  modalClose.addEventListener('click', () => { modal.classList.remove('open'); document.body.style.overflow = ''; });
+  modal.addEventListener('click', e => { if (e.target === modal) { modal.classList.remove('open'); document.body.style.overflow = ''; }});
+
+  function renderBlogCard(post) {
+    const date = new Date(post.createdAt).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
+    const tags = (post.tags || []).map(t => `<span class="blog-tag">${t}</span>`).join('');
+    return `
+      <div class="blog-card fade-in" data-post='${JSON.stringify(post).replace(/'/g,"&#39;")}'>
+        <div class="blog-date">${date}</div>
+        <h3 class="blog-title">${post.title}</h3>
+        <p class="blog-excerpt">${post.excerpt}</p>
+        <div class="blog-tags">${tags}</div>
+      </div>`;
+  }
+
+  async function loadBlog() {
+    const grid = document.getElementById('blog-grid');
+    grid.innerHTML = '<p class="blog-empty">Loading posts...</p>';
+    let posts = [];
+    try {
+      const res = await fetch(`${API}/blog`, { signal: AbortSignal.timeout(5000) });
+      const { data } = await res.json();
+      posts = data && data.length ? data : FALLBACK_POSTS;
+    } catch {
+      posts = FALLBACK_POSTS;
+    }
+    if (!posts.length) {
+      grid.innerHTML = '<p class="blog-empty">No posts yet. Check back soon!</p>';
+      return;
+    }
+    grid.innerHTML = posts.map(renderBlogCard).join('');
+    grid.querySelectorAll('.blog-card').forEach(card => {
+      card.addEventListener('click', () => {
+        try { openPost(JSON.parse(card.dataset.post)); } catch {}
+      });
+    });
+    observeAll();
+  }
+
+  // ── CONTACT FORM SUBMIT ─────────────────────────────────────────────────────
+  document.getElementById('form-submit').addEventListener('click', async () => {
+    const name    = document.getElementById('cf-name').value.trim();
+    const email   = document.getElementById('cf-email').value.trim();
+    const subject = document.getElementById('cf-subject').value.trim();
+    const message = document.getElementById('cf-message').value.trim();
+    const status  = document.getElementById('form-status');
+    const btn     = document.getElementById('form-submit');
+
+    status.className = 'form-status';
+    if (!name || !email || !message) {
+      status.textContent = '⚠ Please fill in name, email and message.';
+      status.classList.add('error');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try {
+      const res = await fetch(`${API}/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        status.textContent = '✓ ' + data.message;
+        status.classList.add('success');
+        ['cf-name','cf-email','cf-subject','cf-message'].forEach(id => document.getElementById(id).value = '');
+      } else {
+        throw new Error(data.message);
+      }
+    } catch (err) {
+      status.textContent = '✗ ' + (err.message || 'Something went wrong. Please try again.');
+      status.classList.add('error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send Message →';
+    }
+  });
+
+  // ── INIT ────────────────────────────────────────────────────────────────────
+  loadProjects();
+  loadBlog();
+</script>
+</body>
+</html>
